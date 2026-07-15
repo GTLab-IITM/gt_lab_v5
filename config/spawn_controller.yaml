@@ -1,0 +1,36 @@
+# ============================================================
+# Spawn Controller — gains, tolerances, timeouts
+# ============================================================
+# These parameters are loaded by the hardware/sim launch file
+# and passed to the spawn_controller node as ROS parameters.
+#
+# Tune freely — no rebuild required.
+# ============================================================
+
+# Convergence
+pos_tolerance: 0.08         # m   — position "close enough" to spawn
+yaw_tolerance: 0.10         # rad — yaw "close enough" (~5.7 deg)
+convergence_required_ticks: 10  # K consecutive ticks within tolerance
+                                # before declaring done (at 20 Hz = 0.5 s)
+
+# Phase transitions
+phase_switch_threshold: 0.20   # rad — when |heading_error| < this,
+                               # switch from PIVOT to DRIVE phase
+                               # (~11.5 deg — pivot when far off, drive
+                               # when roughly pointing toward target)
+
+# Controller gains
+k_pivot: 0.2        # rad/s per rad — angular velocity during in-place rotation
+k_v:     0.1        # m/s per m     — linear velocity during DRIVE phase
+k_w_drive: 0.1      # rad/s per rad — heading correction during DRIVE phase
+
+# Saturation (match TurtleBot3 Burger hardware limits — defense in depth;
+# spawn_controller also clamps internally)
+v_max: 0.15         # m/s
+w_max: 1.57         # rad/s
+
+# Safety net (NOT primary termination — convergence is primary)
+max_duration: 60.0  # s — abort if not converged in this time
+
+# Control loop
+control_hz: 20.0    # Hz — matches custom EKF output rate

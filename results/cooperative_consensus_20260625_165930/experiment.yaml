@@ -1,0 +1,102 @@
+# ============================================================
+# GT Lab v5 — Experiment Configuration
+# ============================================================
+# Single file defining a complete experiment.
+# Edit this, relaunch, run. No other config file needed.
+# N_ROBOTS is inferred from the number of robots listed below.
+#
+# v4.1 = v4 + Spawn Controller (Python ROS node) replaces MATLAB
+# rendezvous algorithm. Block F now has dormant/active modes.
+# GUI has explicit Spawn / Start / E-Stop buttons.
+# ============================================================
+
+# ── Arena ────────────────────────────────────────────────────
+arena:
+  width: 6.0              # metres (X dimension)
+  height: 6.0             # metres (Y dimension)
+
+# ── Robots ───────────────────────────────────────────────────
+# Each robot has a namespace, role, initial position.
+robots:
+  tb3_5:
+    role: pursuer          # 'pursuer' | 'evader' | 'defender' | 'neutral' ...
+    x: 1.5               # initial position (map frame)
+    y: 0
+    yaw: 3.14          # initial heading (radians)
+
+  tb3_2:
+    role: evader
+    x: -1.5
+    y: 0
+    yaw: 0
+
+  tb3_6:
+    role: evader
+    x: 0.0
+    y: -1.5
+    yaw: 1.57
+    
+  tb3_4:
+    role: evader
+    x: 0.0
+    y: 1.5
+    yaw: -1.57
+
+# ── Algorithm ────────────────────────────────────────────────
+algorithm: pursuit_evasion_nash   # default selection in GUI dropdown
+                                  # MATLAB file: matlab/algorithms/<name>.m
+                                  # YAML params: config/algorithms/<name>.yaml
+
+# ── Control ──────────────────────────────────────────────────
+control:
+  ctrl_hz: 20             # algorithm rate (Hz)
+                          # v4 default: 20 Hz to match custom EKF output rate.
+                          # Saturation is handled entirely by Block F.
+
+# ── Safety ───────────────────────────────────────────────────
+safety:
+  min_robot_dist: 0.18    # TB3 diameter — physical collision prevention (m)
+  arena_margin: 0.15      # safe distance from walls (m)
+  watchdog_timeout: 2.0   # if no /u for this long, Block F zeros cmd_vel (s)
+
+# ── Velocity limits (TurtleBot3 Burger) ──────────────────────
+# Shared by the backstepping tracker and the spawn controller.
+# (Key name kept as 'feedback_linearization' for launch compatibility;
+#  v5 uses backstepping, not FB-lin — only these two limits are read.)
+feedback_linearization:
+  v_max: 0.08             # linear limit (m/s)
+  w_max: 2.0              # angular limit (rad/s)
+
+# ── Backstepping Tracker (replaces FB-lin) ──────────────────
+# Kanayama-style controller. MATLAB integrates a virtual particle
+# Z = [zx, zy, zvx, zvy] using algorithm output U as velocity, and
+# publishes /tb3_i/reference. The tracker minimizes body-frame error
+# between Z and the real state. No d_offset — gains are robust.
+backstepping:
+  k1: 1.0                 # along-heading error gain
+  k2: 5.0                 # lateral error gain
+  k3: 2.0                 # heading error gain
+  control_rate: 50.0      # tracker update rate (Hz)
+  vd_min: 0.001           # below this, reference treated as stationary (m/s)
+recording:
+  auto_save: true         # save results folder per experiment
+  record_bag: true        # record rosbag per experiment
+
+# ── GUI (v4.1) ───────────────────────────────────────────────
+# In v4.1 the GUI has three explicit buttons:
+#   ⊕ Spawn  — triggers spawn_controller (Python ROS node) to drive
+#              robots to the YAML spawn positions above. Bypasses
+#              Block F. Block F stays dormant during spawn.
+#   ▶ Start  — runs the selected algorithm in MATLAB.
+#              Disabled until Spawn has completed at least once
+#              (Block F is dormant until then).
+#   ⏹ E-Stop — publishes zero Twist directly + aborts MATLAB
+#              + returns Block F to dormant. Always enabled.
+#
+# There are no Reset / start_resets_robots / rendezvous_before_start
+# flags in v4.1 — those semantics are baked into the three buttons.
+gui:
+  window_size: [800, 600]    # default — 4:3, fits on most laptops
+  matlab_mode: visible       # 'visible' = MATLAB desktop opens (debugging)
+                             # 'headless' = MATLAB runs in background
+  matlab_bin: auto           # 'auto' = autodetect; otherwise full path

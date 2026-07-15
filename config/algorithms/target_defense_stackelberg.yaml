@@ -1,0 +1,13 @@
+description: "Target defense: defenders intercept attacker before it reaches target."
+max_duration: 90.0
+gains:
+  defender: 0.50
+  attacker: 0.40
+  target: 0.00
+termination:
+  type: compound
+  defender_capture_radius: 0.25
+  attacker_reach_radius: 0.15
+  capturer_roles: [defender]
+  intercept_target_roles: [attacker]
+  protected_roles: [target]

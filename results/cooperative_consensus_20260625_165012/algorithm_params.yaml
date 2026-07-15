@@ -1,0 +1,10 @@
+description: "First-order consensus: each agent tracks the swarm centroid."
+max_duration: 60.0
+gain:
+  k: 0.30
+termination:
+  type: time_only
+  convergence:
+    enabled: true
+    spread_threshold: 0.50
+    dwell_time: 0.5

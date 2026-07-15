@@ -1,0 +1,11 @@
+description: "Role-aware gradient: pursuers chase nearest evader, evaders flee."
+max_duration: 60.0
+gains:
+  pursuer: 0.40
+  evader: 0.50
+  neutral: 0.20
+termination:
+  type: capture
+  capture_radius: 0.30
+  capturer_roles: [pursuer]
+  target_roles: [evader]

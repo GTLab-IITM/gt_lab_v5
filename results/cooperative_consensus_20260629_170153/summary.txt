@@ -1,0 +1,10 @@
+Experiment: cooperative_consensus [v4 failsafe backstepping]
+Date: 29-Jun-2026 17:02:15
+Duration: 19.5 s
+N_ROBOTS: 3
+Termination: converged: spread=0.214m for 0.5s
+Arena: 6.0 x 6.0 m
+Architecture: backstepping reference tracking
+  tb3_1: role=pursuer start=(1.518,-0.005) end=(0.192,-0.237)
+  tb3_2: role=evader start=(-1.563,-0.110) end=(-0.342,-0.341)
+  tb3_6: role=evader start=(0.093,-1.598) end=(0.116,-0.436)

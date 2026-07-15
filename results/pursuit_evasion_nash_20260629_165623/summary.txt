@@ -1,0 +1,10 @@
+Experiment: pursuit_evasion_nash [v4 failsafe backstepping]
+Date: 29-Jun-2026 16:57:23
+Duration: 57.3 s
+N_ROBOTS: 3
+Termination: safety: boundary_violation on tb3_1
+Arena: 6.0 x 6.0 m
+Architecture: backstepping reference tracking
+  tb3_1: role=pursuer start=(1.522,0.076) end=(-1.266,-2.883)
+  tb3_2: role=evader start=(-1.473,-0.105) end=(-2.098,-0.014)
+  tb3_6: role=evader start=(0.077,-1.585) end=(-1.649,-3.434)
